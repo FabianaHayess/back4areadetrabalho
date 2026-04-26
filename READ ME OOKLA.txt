@@ -1,0 +1,33 @@
+Construção do Score de Qualidade (QoE)
+
+O score de qualidade foi desenvolvido com o objetivo de representar, de forma sintética, a experiência do usuário em diferentes tipos de uso da rede, considerando múltiplas dimensões relevantes de desempenho.
+
+A construção do indicador baseia-se em uma média ponderada de métricas técnicas, cada uma representando um aspecto específico da experiência, como latência, navegação web e consumo de vídeo. Essas métricas foram previamente transformadas em uma escala comum de 0 a 100, permitindo sua combinação direta.
+
+Foram definidos os seguintes pesos para cada componente, de acordo com seu impacto na percepção do usuário:
+
+40% – Latência (file transfer): representa o tempo de resposta da rede, sendo um dos fatores mais críticos para a sensação de rapidez em qualquer tipo de uso.
+
+15% – Tempo de carregamento de páginas (web): mede a velocidade de abertura de páginas, impactando diretamente a experiência de navegação.
+
+10% – Falhas no carregamento de páginas (web): captura a ocorrência de erros ao acessar conteúdos, refletindo problemas de estabilidade.
+
+25% – Falhas no início de vídeos: avalia a capacidade de iniciar reproduções sem interrupções, fator altamente sensível para o usuário.
+
+10% – Falhas durante a reprodução de vídeos (instream): mede interrupções durante o consumo de conteúdo, impactando a continuidade da experiência.
+
+A soma dos pesos totaliza 100%, garantindo um balanceamento entre as diferentes dimensões analisadas.
+
+Renormalização dinâmica
+
+Um ponto importante da metodologia é a aplicação de renormalização dinâmica dos pesos. Como nem todas as métricas estão disponíveis para todos os registros (por exemplo, ausência de dados de vídeo em determinadas regiões ou períodos), o cálculo do score é ajustado automaticamente.
+
+Nesses casos, o score final é recalculado considerando apenas as métricas disponíveis, redistribuindo proporcionalmente os pesos. Isso evita distorções e garante que o indicador permaneça comparável entre diferentes contextos, mesmo com ausência parcial de dados.
+
+Interpretação do score
+
+O resultado final é um valor contínuo entre 0 e 100, onde:
+
+valores mais altos indicam melhor qualidade de experiência do usuário;
+
+valores mais baixos indicam degradação na performance ou maior ocorrência de falhas.
